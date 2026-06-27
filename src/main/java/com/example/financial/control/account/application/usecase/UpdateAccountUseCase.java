@@ -17,7 +17,9 @@ public class UpdateAccountUseCase {
 
     public AccountEntity execute(UUID uuid, UpdateAccountRequest updatedAccount){
         final AccountEntity account = accountRepository.findById(uuid);
-        account.setBalance(updatedAccount.balance());
+       if(updatedAccount.balance() != null) {
+           account.setBalance(updatedAccount.balance());
+       }
         account.setType(AccountType.valueOf(updatedAccount.type()));
         account.setName(updatedAccount.name());
         accountRepository.save(account);

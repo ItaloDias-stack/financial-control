@@ -2,12 +2,16 @@ package com.example.financial.control.account.presentation.response;
 
 import com.example.financial.control.account.domain.entity.AccountEntity;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.Instant;
 
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
+@Setter
 public class AccountResponse {
 
     private String id;

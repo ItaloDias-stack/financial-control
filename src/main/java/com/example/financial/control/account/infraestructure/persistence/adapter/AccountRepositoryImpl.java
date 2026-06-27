@@ -24,7 +24,8 @@ public class AccountRepositoryImpl implements AccountRepository {
 
     @Override
     public List<AccountEntity> findByUserId(UUID userId) {
-        return accountJpaRepository.findByUserId(userId).stream().map(AccountMapper::toDomain).toList();
+        List<AccountModel> accounts = accountJpaRepository.findByUserId(userId);
+        return accounts.stream().map(AccountMapper::toDomain).toList();
     }
 
     @Override
